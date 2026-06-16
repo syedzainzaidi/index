@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexus — Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0b0c10;
+      --surface: #13141a;
+      --border:  #1f2130;
+      --accent:  #7c6dfa;
+      --accent2: #a78bfa;
+      --text:    #e8e9f0;
+      --muted:   #6b6e85;
+      --danger:  #f87171;
+      --success: #34d399;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,109,250,0.12) 0%, transparent 70%);
+      top: -150px; right: -150px;
+      pointer-events: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 44px;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,109,250,0.15);
+    }
+    input.error { border-color: var(--danger); }
+
+    .error-msg {
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 5px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    .strength-bar {
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 2px;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 22px 0; color: var(--muted); font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .login-row {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .login-row a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .login-row a:hover { text-decoration: underline; }
+
+    .alert-danger {
+      background: rgba(248,113,113,0.1);
+      border: 1px solid rgba(248,113,113,0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--danger);
+      margin-bottom: 20px;
+      display: none;
+    }
+    .alert-danger.visible { display: block; }
+
+    @media (max-width: 480px) {
+      .card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">
+    <div class="brand-icon">⬡</div>
+    <span class="brand-name">Nexus</span>
+  </div>
+
+  <h1>Create account</h1>
+  <p class="subtitle">Get started — it only takes a minute</p>
+
+  <div class="alert-danger" id="globalAlert"></div>
+
+  <form id="signupForm" novalidate>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input type="text" id="name" placeholder="Jane Smith" autocomplete="name"/>
+      <p class="error-msg" id="nameErr">Please enter your name.</p>
+    </div>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+      <p class="error-msg" id="emailErr">Please enter a valid email.</p>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Min. 6 characters" autocomplete="new-password"/>
+      <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+      <p class="error-msg" id="passErr">Password must be at least 6 characters.</p>
+    </div>
+
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input type="password" id="confirm" placeholder="Re-enter password" autocomplete="new-password"/>
+      <p class="error-msg" id="confirmErr">Passwords do not match.</p>
+    </div>
+
+    <button type="submit" class="btn-primary" id="submitBtn">Create account</button>
+  </form>
+
+  <div class="divider">or</div>
+  <div class="login-row">Already have an account? <a href="login.html">Sign in</a></div>
+</div>
+
+<script>
+  const passEl    = document.getElementById('password');
+  const fillEl    = document.getElementById('strengthFill');
+
+  passEl.addEventListener('input', () => {
+    const v = passEl.value;
+    let score = 0;
+    if (v.length >= 6)  score++;
+    if (v.length >= 10) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const pct   = (score / 5) * 100;
+    const color = score <= 1 ? '#f87171' : score <= 3 ? '#fbbf24' : '#34d399';
+    fillEl.style.width = pct + '%';
+    fillEl.style.background = color;
+  });
+
+  const form = document.getElementById('signupForm');
+  const alertEl = document.getElementById('globalAlert');
+  const btn = document.getElementById('submitBtn');
+
+  function showErr(id, msgId, show) {
+    document.getElementById(id).classList.toggle('error', show);
+    document.getElementById(msgId).classList.toggle('visible', show);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    alertEl.classList.remove('visible');
+
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const pass    = passEl.value;
+    const confirm = document.getElementById('confirm').value;
+    let valid = true;
+
+    if (!name) { showErr('name', 'nameErr', true); valid = false; }
+    else showErr('name', 'nameErr', false);
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    showErr('email', 'emailErr', !emailOk);
+    if (!emailOk) valid = false;
+
+    if (pass.length < 6) { showErr('password', 'passErr', true); valid = false; }
+    else showErr('password', 'passErr', false);
+
+    if (pass !== confirm) { showErr('confirm', 'confirmErr', true); valid = false; }
+    else showErr('confirm', 'confirmErr', false);
+
+    if (!valid) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Creating…';
+
+    setTimeout(() => {
+      const users = JSON.parse(localStorage.getItem('nexus_users') || '[]');
+      if (users.find(u => u.email === email)) {
+        alertEl.textContent = 'An account with this email already exists.';
+        alertEl.classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = 'Create account';
+        return;
+      }
+      users.push({ name, email, password: pass, joinedAt: Date.now() });
+      localStorage.setItem('nexus_users', JSON.stringify(users));
+      localStorage.setItem('nexus_session', JSON.stringify({ name, email, loggedAt: Date.now() }));
+      window.location.href = 'dashboard.html';
+    }, 600);
+  });
+</script>
+</body>
+</html>
